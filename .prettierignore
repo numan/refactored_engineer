@@ -1,0 +1,10 @@
+dist
+.astro
+node_modules
+pnpm-lock.yaml
+homepage.png
+public/favicon.ico
+
+# Preserve author-chosen frontmatter quote style in content files.
+src/content/**/*.md
+src/content/**/*.mdx

@@ -1,0 +1,12 @@
+allowBuilds:
+  esbuild: true
+
+# The @navfolio/* theme packages are only published as GitHub repositories and
+# depend on each other via `github:` specs, which pnpm blocks in transitive
+# dependencies by default. The lockfile pins every one to an exact commit.
+blockExoticSubdeps: false
+
+# pnpm otherwise skips the deprecated 3.2.2 and picks 3.2.1, whose
+# `eval('require')` breaks Astro's ESM prerender. Upstream also uses 3.2.2.
+overrides:
+  mathjax-full: 3.2.2

@@ -1,0 +1,239 @@
+[config.site]
+# TODO: replace the placeholder values in this file with your own details.
+title = "Refactored Engineer"
+description = "Personal portfolio and blog."
+pageTitle = "Refactored Engineer"
+pageDescription = "Notes, projects, and writing."
+url = "https://example.com"
+repository = "https://github.com/your-username/refactored_engineer"
+footerNote = "Built with Astro and Navfolio."
+
+[config.theme]
+# 可用色盘：
+# green-soft, green-vivid, rose-soft, pink-soft, purple-soft, blue-soft, orange-soft, brown-soft
+palette = "green-soft"
+# 原生 UI 语言。可用值：en、zh-CN、zh-TW。未知值会回退到 en。
+lang = "en"
+
+[config.fonts]
+# 英文与代码感 UI 字体
+en = "Maple Mono"
+code = "Monaco"
+# 模板内可直接选择：ChillRoundM、LXGW WenKai
+# 中文阅读字体
+zh = "ChillRoundM"
+# 中文完整字体文件
+file = "/fonts/ChillRoundM.ttf"
+
+[config.code]
+lightTheme = "catppuccin-latte"
+darkTheme = "catppuccin-macchiato"
+lineNumbers = true
+wrap = true
+preserveIndent = true
+collapseStyle = "collapsible-auto"
+
+[config.math]
+render = "katex" # "katex" | "mathjax"
+
+[config.comments]
+enabled = false
+provider = "none"
+show_on_posts = true
+
+[config.search]
+enabled = true
+shortcut = "mod+k"
+placeholder = "Search notes..."
+maxResults = 6
+
+[config.pages.blog]
+title = "Writing notes"
+kicker = "Notebook archive"
+subtitle = "Notes from the margins."
+note = "Field notes, drafts, and technical margins arranged for slow browsing."
+postsPerPage = 6
+# date-fns 使用的日期格式模板。
+dateFormat = "yyyy-MM-dd"
+# 元信息分隔符。可以使用 "|"、"/" 等符号，也可以使用特殊值 "icon"。
+metadataSeparator = "icon"
+# 文章列表封面样式："card" 保留带边框的缩略图，"mask" 会将图片融合到右侧。
+coverImageStyle = "mask"
+
+[config.pages.blog.categories]
+title = "Categories"
+kicker = "Browse notes"
+subtitle = ""
+note = "A quiet index of recurring topics, gathered from article frontmatter."
+
+[config.pages.blog.series]
+title = "Series"
+kicker = "Reading paths"
+subtitle = ""
+note = "Connected notes that can be followed in the order they were written."
+
+[config.pages.projects]
+title = "Projects"
+kicker = "Project shelf"
+subtitle = "Small tools and site systems."
+note = "A compact shelf for implementation choices, releases, and publishing experiments."
+
+[config.pages.vibe]
+title = "vibe"
+kicker = ""
+subtitle = "Life and coding fragments."
+note = "Not formal enough for blog posts, but still part of the story."
+showTrail = true
+
+[config.pages.media]
+title = "Media"
+subtitle = "Books, films, and music worth returning to."
+note = "A personal shelf for what I have read, watched, and heard."
+
+[config.comments.giscus]
+repo = ""
+repo_id = ""
+category = ""
+category_id = ""
+mapping = "pathname"
+strict = "0"
+reactions_enabled = "1"
+emit_metadata = "0"
+input_position = "top"
+light_theme = "light"
+dark_theme = "dark"
+lang = "zh-CN"
+loading = "lazy"
+
+[config.comments.utterances]
+repo = ""
+issue_term = "pathname"
+label = "comment"
+theme = "github-light"
+
+[config.comments.waline]
+server_url = ""
+lang = "zh-CN"
+dark = "html.dark"
+pageview = true
+comment = true
+
+[config.profile]
+name = "Your Name"
+handle = "@your-handle"
+role = "Software Engineer"
+email = "you@example.com"
+website = "https://example.com/"
+github = "https://github.com/your-username"
+avatar = "/images/avatar.webp"
+
+[[config.topNav.links]]
+label = "Home"
+href = "/"
+
+[[config.topNav.links]]
+label = "Blog"
+href = "/blog"
+
+[[config.topNav.links]]
+label = "Projects"
+module = "projects"
+
+[[config.topNav.links]]
+label = "Vibe"
+module = "vibe"
+
+[[config.topNav.links]]
+label = "Media"
+module = "media"
+
+[[config.topNav.links]]
+label = "About"
+href = "/about"
+
+[config.home]
+
+[config.home.quote]
+text = [
+  "Write it down,",
+  "ship it,",
+  "then refactor.",
+]
+
+[config.home.intro]
+title = "I'm"
+name = "Your Name"
+body = [
+  "A short introduction: what you work on and what you care about.",
+  "Replace this text in src/config/site.toml under [config.home.intro].",
+]
+
+[config.home.latest]
+count = 1
+heatmapWeeks = 24
+showHeatmapLatest = true
+excludeDraft = true
+startDate = ""
+dateArchiveBaseHref = ""
+
+[[config.home.navigation]]
+icon = "pen"
+title = "Blog"
+subtitle = "Essays, notes, and field reports"
+href = "/blog"
+
+[[config.home.navigation]]
+icon = "compass"
+title = "Projects"
+subtitle = "Selected work and case studies"
+href = "/projects"
+
+[[config.home.navigation]]
+icon = "briefcase"
+title = "Resume"
+subtitle = "Career profile and experience"
+href = "/about"
+
+[[config.home.navigation]]
+icon = "github"
+title = "Open Source"
+subtitle = "Code, experiments, and tools"
+href = "https://github.com/your-username"
+
+[[config.home.links]]
+label = "GitHub"
+icon = "github"
+tooltip = "https://github.com/your-username"
+copy = false
+
+[[config.home.links]]
+label = "LinkedIn"
+icon = "linkedin"
+tooltip = "" # Leave empty to hide this link.
+copy = false
+
+[[config.home.links]]
+label = "X"
+icon = "x"
+tooltip = ""
+copy = false
+
+[[config.home.links]]
+label = "RSS"
+icon = "rss"
+tooltip = "/rss.xml"
+copy = false
+
+[[config.home.links]]
+label = "Email"
+icon = "mail"
+tooltip = "you@example.com"
+copy = true
+
+[[config.home.doing]]
+text = "Setting up this site"
+mark = "01"
+
+[[config.home.doing]]
+text = "Writing the first post"
+mark = "02"
