@@ -19,7 +19,7 @@ lang = "en"
 # 英文与代码感 UI 字体
 en = "Maple Mono"
 code = "Monaco"
-# 模板内可直接选择：ChillRoundM、LXGW WenKai
+# Bundled option: ChillRoundM (public/fonts/)
 # 中文阅读字体
 zh = "ChillRoundM"
 # 中文完整字体文件
