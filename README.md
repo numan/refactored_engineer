@@ -7,14 +7,11 @@ Personal portfolio and blog, built with [Astro](https://astro.build) from the
 
 - Node.js 22.12 or later
 - pnpm (version pinned in `package.json`)
-- Python 3 with `fonttools` and `brotli`. The build generates a WOFF2 subset of
-  the UI font and fails without them.
 
 ## Setup
 
 ```sh
 pnpm install
-pnpm fonts:setup   # creates .venv with fonttools and brotli
 ```
 
 ## Commands
@@ -22,7 +19,7 @@ pnpm fonts:setup   # creates .venv with fonttools and brotli
 | Command                   | Action                                           |
 | ------------------------- | ------------------------------------------------ |
 | `pnpm dev`                | Start the dev server                             |
-| `pnpm build`              | Subset fonts, build to `dist/`, and index search |
+| `pnpm build`              | Build to `dist/` and index search                |
 | `pnpm preview`            | Preview the production build (search works here) |
 | `pnpm format:check`       | Run ESLint and Prettier checks                   |
 | `pnpm post:new <slug>`    | New blog post draft (`--mdx` for MDX)            |
@@ -54,7 +51,7 @@ components) live in the
 `wrangler.jsonc` serves `dist/` as static assets. In the Cloudflare dashboard,
 create a Worker from this Git repository and use:
 
-- Build command: `pnpm fonts:setup && pnpm build`
+- Build command: `pnpm build`
 - Deploy command: `npx wrangler deploy`
 
 Then set `url` in `src/config/site.toml` to your domain so the sitemap, RSS,

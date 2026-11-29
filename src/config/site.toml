@@ -16,14 +16,9 @@ palette = "green-soft"
 lang = "en"
 
 [config.fonts]
-# 英文与代码感 UI 字体
+# Text and code fonts (applied in src/components/BaseHead.astro).
 en = "Maple Mono"
 code = "Monaco"
-# Bundled option: ChillRoundM (public/fonts/)
-# 中文阅读字体
-zh = "ChillRoundM"
-# 中文完整字体文件
-file = "/fonts/ChillRoundM.ttf"
 
 [config.code]
 lightTheme = "catppuccin-latte"
@@ -44,12 +39,12 @@ show_on_posts = true
 [config.search]
 enabled = true
 shortcut = "mod+k"
-placeholder = "Search notes..."
+placeholder = "Search ..."
 maxResults = 6
 
 [config.pages.blog]
-title = "Writing notes"
-kicker = "Notebook archive"
+title = "Blog"
+kicker = "Blog archive"
 subtitle = "Notes from the margins."
 note = "Field notes, drafts, and technical margins arranged for slow browsing."
 postsPerPage = 6
@@ -154,11 +149,7 @@ href = "/about"
 [config.home]
 
 [config.home.quote]
-text = [
-  "Write it down,",
-  "ship it,",
-  "then refactor.",
-]
+text = ["Write it down,", "ship it,", "then refactor."]
 
 [config.home.intro]
 title = "I'm"
@@ -209,7 +200,7 @@ copy = false
 [[config.home.links]]
 label = "LinkedIn"
 icon = "linkedin"
-tooltip = "" # Leave empty to hide this link.
+tooltip = ""       # Leave empty to hide this link.
 copy = false
 
 [[config.home.links]]

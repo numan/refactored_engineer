@@ -9,8 +9,7 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "fonts:ui": "tsx scripts/fonts/subset-ui-font.ts",
-    "build": "pnpm run fonts:ui && astro build && pagefind --site dist --output-subdir pagefind --root-selector main --exclude-selectors \"[data-pagefind-ignore]\"",
+    "build": "astro build && pagefind --site dist --output-subdir pagefind --root-selector main --exclude-selectors \"[data-pagefind-ignore]\"",
     "preview": "astro preview",
     "astro": "astro",
     "content:new": "tsx scripts/new-content.ts",
@@ -21,8 +20,7 @@
     "lint": "eslint .",
     "format": "prettier --write --ignore-unknown .",
     "format:check": "pnpm run lint && prettier --check --ignore-unknown .",
-    "prepare": "husky",
-    "fonts:setup": "python3 -m venv .venv && .venv/bin/python -m pip install --upgrade pip fonttools brotli"
+    "prepare": "husky"
   },
   "dependencies": {
     "@astrojs/mdx": "^7.0.3",

@@ -99,8 +99,6 @@ const defaultMathConfig = {
 const defaultFontConfig = {
   en: 'Maple Mono',
   code: 'Monaco',
-  zh: 'ChillRoundM',
-  file: '/fonts/ChillRoundM.ttf',
 };
 
 const nonEmptyStringSchema = (fallback: string) =>
@@ -310,8 +308,6 @@ const siteConfig = defineCollection({
       .object({
         en: nonEmptyStringSchema(defaultFontConfig.en),
         code: nonEmptyStringSchema(defaultFontConfig.code),
-        zh: nonEmptyStringSchema(defaultFontConfig.zh),
-        file: nonEmptyStringSchema(defaultFontConfig.file),
       })
       .optional()
       .default(defaultFontConfig),
