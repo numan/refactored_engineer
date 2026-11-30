@@ -437,12 +437,15 @@ const siteConfig = defineCollection({
         }),
       navigation: z.array(navigationItemSchema),
       links: z.array(homeLinkSchema).optional().default([]),
-      doing: z.array(
-        z.object({
-          text: z.string(),
-          mark: z.string(),
-        }),
-      ),
+      doing: z
+        .array(
+          z.object({
+            text: z.string(),
+            mark: z.string(),
+          }),
+        )
+        .optional()
+        .default([]),
     }),
   }),
 });

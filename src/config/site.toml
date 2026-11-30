@@ -4,15 +4,13 @@ title = "Refactored Engineer"
 description = "Personal portfolio and blog."
 pageTitle = "Refactored Engineer"
 pageDescription = "Notes, projects, and writing."
-url = "https://example.com"
-repository = "https://github.com/your-username/refactored_engineer"
-footerNote = "Built with Astro and Navfolio."
+url = "https://refactoredengineer.com"
+repository = "https://github.com/numan"
+footerNote = ""
 
 [config.theme]
-# 可用色盘：
 # green-soft, green-vivid, rose-soft, pink-soft, purple-soft, blue-soft, orange-soft, brown-soft
 palette = "green-soft"
-# 原生 UI 语言。可用值：en、zh-CN、zh-TW。未知值会回退到 en。
 lang = "en"
 
 [config.fonts]
@@ -45,21 +43,18 @@ maxResults = 6
 [config.pages.blog]
 title = "Blog"
 kicker = "Blog archive"
-subtitle = "Notes from the margins."
-note = "Field notes, drafts, and technical margins arranged for slow browsing."
+subtitle = "Notes from the front lines."
+note = "Field notes, thoughts and technical ramblings"
 postsPerPage = 6
-# date-fns 使用的日期格式模板。
 dateFormat = "yyyy-MM-dd"
-# 元信息分隔符。可以使用 "|"、"/" 等符号，也可以使用特殊值 "icon"。
 metadataSeparator = "icon"
-# 文章列表封面样式："card" 保留带边框的缩略图，"mask" 会将图片融合到右侧。
 coverImageStyle = "mask"
 
 [config.pages.blog.categories]
 title = "Categories"
-kicker = "Browse notes"
+kicker = "Browse posts"
 subtitle = ""
-note = "A quiet index of recurring topics, gathered from article frontmatter."
+note = "A index of recurring topics, gathered from article frontmatter."
 
 [config.pages.blog.series]
 title = "Series"
@@ -114,12 +109,12 @@ pageview = true
 comment = true
 
 [config.profile]
-name = "Your Name"
-handle = "@your-handle"
+name = "Numan"
+handle = "@gazumps"
 role = "Software Engineer"
-email = "you@example.com"
-website = "https://example.com/"
-github = "https://github.com/your-username"
+email = "numan@refactoredengineer.com"
+website = "https://refactoredengineer.com/"
+github = "https://github.com/numan"
 avatar = "/images/avatar.webp"
 
 [[config.topNav.links]]
@@ -127,36 +122,26 @@ label = "Home"
 href = "/"
 
 [[config.topNav.links]]
-label = "Blog"
-href = "/blog"
-
-[[config.topNav.links]]
-label = "Projects"
-module = "projects"
-
-[[config.topNav.links]]
-label = "Vibe"
-module = "vibe"
-
-[[config.topNav.links]]
-label = "Media"
-module = "media"
-
-[[config.topNav.links]]
 label = "About"
 href = "/about"
+
+[[config.topNav.links]]
+label = "Blog"
+href = "/blog"
 
 [config.home]
 
 [config.home.quote]
-text = ["Write it down,", "ship it,", "then refactor."]
+text = ["If you don't design it,", "it will suck"]
 
 [config.home.intro]
 title = "I'm"
-name = "Your Name"
+name = " Numan"
 body = [
-  "A short introduction: what you work on and what you care about.",
-  "Replace this text in src/config/site.toml under [config.home.intro].",
+  "I'm a soft engineer with more than 15 years of experience.",
+  "I like solving hard and impactful problems.",
+  "I'm currently interested in systems engineering, databases",
+  "and deterministic simulation testing.",
 ]
 
 [config.home.latest]
@@ -173,17 +158,17 @@ title = "Blog"
 subtitle = "Essays, notes, and field reports"
 href = "/blog"
 
-[[config.home.navigation]]
-icon = "compass"
-title = "Projects"
-subtitle = "Selected work and case studies"
-href = "/projects"
+# [[config.home.navigation]]
+# icon = "compass"
+# title = "Projects"
+# subtitle = "Selected work and case studies"
+# href = "/projects"
 
-[[config.home.navigation]]
-icon = "briefcase"
-title = "Resume"
-subtitle = "Career profile and experience"
-href = "/about"
+# [[config.home.navigation]]
+# icon = "briefcase"
+# title = "Resume"
+# subtitle = "Career profile and experience"
+# href = "/about"
 
 [[config.home.navigation]]
 icon = "github"
@@ -194,19 +179,19 @@ href = "https://github.com/your-username"
 [[config.home.links]]
 label = "GitHub"
 icon = "github"
-tooltip = "https://github.com/your-username"
+tooltip = "https://github.com/numan"
 copy = false
 
 [[config.home.links]]
 label = "LinkedIn"
 icon = "linkedin"
-tooltip = ""       # Leave empty to hide this link.
+tooltip = "https://www.linkedin.com/in/numan-s" # Leave empty to hide this link.
 copy = false
 
 [[config.home.links]]
 label = "X"
 icon = "x"
-tooltip = ""
+tooltip = "https://x.com/gazumps"
 copy = false
 
 [[config.home.links]]
@@ -215,16 +200,8 @@ icon = "rss"
 tooltip = "/rss.xml"
 copy = false
 
-[[config.home.links]]
-label = "Email"
-icon = "mail"
-tooltip = "you@example.com"
-copy = true
-
-[[config.home.doing]]
-text = "Setting up this site"
-mark = "01"
-
-[[config.home.doing]]
-text = "Writing the first post"
-mark = "02"
+# [[config.home.links]]
+# label = "Email"
+# icon = "mail"
+# tooltip = "you@example.com"
+# copy = true

@@ -1,38 +1,34 @@
 import sharp from 'sharp';
-import { copyFile, writeFile } from 'node:fs/promises';
+import { writeFile } from 'node:fs/promises';
 
-// Run from the repository root. All icons share the same generated master.
-const master = 'public/images/logo-cat.png';
-const background = '#f8f5ff';
-const png = { palette: true, quality: 100, effort: 10 };
+// Run from the repository root. All icons are derived from the profile avatar.
+const master = 'public/images/avatar.webp';
+// Matches the avatar's cream background so maskable padding blends in.
+const background = '#fdf8ef';
+const png = { compressionLevel: 9, effort: 10 };
 
-async function icon(size, opaque = false, maskable = false) {
+async function icon(size, maskable = false) {
   const innerSize = maskable ? Math.round(size * 0.82) : size;
   const image = await sharp(master).resize(innerSize, innerSize).png().toBuffer();
   return sharp({
-    create: {
-      width: size,
-      height: size,
-      channels: 4,
-      background: opaque ? background : '#00000000',
-    },
+    create: { width: size, height: size, channels: 4, background },
   })
     .composite([{ input: image, gravity: 'centre' }])
     .png(png)
     .toBuffer();
 }
 
-for (const [prefix, sizes, opaque] of [
-  ['favicon', [16, 32, 96], false],
-  ['android-icon', [36, 48, 72, 96, 144, 192], true],
-  ['apple-icon', [57, 60, 72, 76, 114, 120, 144, 152, 180], true],
-  ['ms-icon', [70, 144, 150, 310], true],
-  ['web-app-manifest', [192, 512], true],
+for (const [prefix, sizes] of [
+  ['favicon', [16, 32, 96]],
+  ['android-icon', [36, 48, 72, 96, 144, 192]],
+  ['apple-icon', [57, 60, 72, 76, 114, 120, 144, 152, 180]],
+  ['ms-icon', [70, 144, 150, 310]],
+  ['web-app-manifest', [192, 512]],
 ]) {
   for (const size of sizes) {
     await writeFile(
       `public/${prefix}-${size}x${size}.png`,
-      await icon(size, opaque, prefix === 'web-app-manifest'),
+      await icon(size, prefix === 'web-app-manifest'),
     );
   }
 }
@@ -41,7 +37,7 @@ for (const [name, size] of [
   ['apple-icon', 192],
   ['apple-icon-precomposed', 192],
 ]) {
-  await writeFile(`public/${name}.png`, await icon(size, true));
+  await writeFile(`public/${name}.png`, await icon(size));
 }
 
 // Keep legacy public URLs compatible with examples and existing deployments.
@@ -49,11 +45,6 @@ await writeFile('public/images/logo.png', await icon(512));
 await sharp(await icon(512))
   .webp({ quality: 95 })
   .toFile('public/images/logo-thin.webp');
-await sharp(await icon(512, true))
-  .webp({ quality: 95 })
-  .toFile('public/images/avatar.webp');
-
-await copyFile('public/images/logo-with-name.png', 'public/images/logo-in-one.png');
 
 const svgImage = (await icon(128)).toString('base64');
 await writeFile(
@@ -82,4 +73,4 @@ images.forEach((image, i) => {
   offset += image.length;
 });
 await writeFile('public/favicon.ico', Buffer.concat([header, ...images]));
-console.log('Generated avatars, favicons, and app icons from logo-cat.png');
+console.log('Generated favicons, app icons, and logos from avatar.webp');

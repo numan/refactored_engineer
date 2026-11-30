@@ -24,14 +24,14 @@ const { home, profile, site } = await getSiteConfig();
     </Fragment>
 
     <Fragment slot="latest">
-      <BlogHeatmap
-        weeks={home.latest.heatmapWeeks}
-        showLatest={home.latest.showHeatmapLatest}
-        latestCount={home.latest.count}
-        excludeDraft={home.latest.excludeDraft}
-        startDate={home.latest.startDate || null}
-        dateArchiveBaseHref={home.latest.dateArchiveBaseHref || undefined}
-      />
+      <!-- <BlogHeatmap -->
+      <!--   weeks={home.latest.heatmapWeeks} -->
+      <!--   showLatest={home.latest.showHeatmapLatest} -->
+      <!--   latestCount={home.latest.count} -->
+      <!--   excludeDraft={home.latest.excludeDraft} -->
+      <!--   startDate={home.latest.startDate || null} -->
+      <!--   dateArchiveBaseHref={home.latest.dateArchiveBaseHref || undefined} -->
+      <!-- /> -->
     </Fragment>
 
     <Fragment slot="navigation">
@@ -42,8 +42,12 @@ const { home, profile, site } = await getSiteConfig();
       <ConnectCard links={home.links} />
     </Fragment>
 
-    <Fragment slot="doing">
-      <DoingCard items={home.doing} />
-    </Fragment>
+    {
+      home.doing.length > 0 && (
+        <Fragment slot="doing">
+          <DoingCard items={home.doing} />
+        </Fragment>
+      )
+    }
   </DashboardFlow>
 </BaseLayout>
