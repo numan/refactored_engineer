@@ -138,10 +138,9 @@ text = ["If you don't design it,", "it will suck"]
 title = "I'm"
 name = " Numan"
 body = [
-  "I'm a soft engineer with more than 15 years of experience.",
-  "I like solving hard and impactful problems.",
-  "I'm currently interested in systems engineering, databases",
-  "and deterministic simulation testing.",
+  "I'm a software engineer with over 15 years of experience.",
+  "I enjoy solving hard problems that have a visible impact.",
+  "Right now, I'm interested in systems engineering, databases, distributed consensus and deterministic simulation testing.",
 ]
 
 [config.home.latest]

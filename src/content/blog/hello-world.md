@@ -20,6 +20,10 @@ sidebar:
 
 A placeholder post. Replace it, or delete it once you have written your own.
 
+```zig
+const std = @import("std");
+```
+
 ## Writing new posts
 
 Run `pnpm post:new my-post-slug` to scaffold a new draft in `src/content/blog/`.
