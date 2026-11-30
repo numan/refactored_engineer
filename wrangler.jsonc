@@ -1,6 +1,7 @@
 {
   "name": "refactored-engineer",
   "compatibility_date": "2026-11-29",
+  "routes": [{ "pattern": "refactoredengineer.com", "custom_domain": true }],
   "assets": {
     "directory": "./dist",
     "not_found_handling": "404-page",
