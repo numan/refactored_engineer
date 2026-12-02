@@ -5,7 +5,7 @@ description = "Personal portfolio and blog."
 pageTitle = "Refactored Engineer"
 pageDescription = "Notes, projects, and writing."
 url = "https://refactoredengineer.com"
-repository = "https://github.com/numan"
+repository = "https://github.com/numan/refactored_engineer"
 footerNote = ""
 
 [config.theme]
@@ -154,7 +154,7 @@ dateArchiveBaseHref = ""
 [[config.home.navigation]]
 icon = "pen"
 title = "Blog"
-subtitle = "Essays, notes, and field reports"
+subtitle = "Essays, notes, and ramblings"
 href = "/blog"
 
 # [[config.home.navigation]]
@@ -173,7 +173,7 @@ href = "/blog"
 icon = "github"
 title = "Open Source"
 subtitle = "Code, experiments, and tools"
-href = "https://github.com/your-username"
+href = "https://github.com/numan"
 
 [[config.home.links]]
 label = "GitHub"
