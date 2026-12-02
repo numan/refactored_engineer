@@ -108,7 +108,7 @@ test "the size of a node for a u64 key is 576 bytes" {
 }
 ```
 
-## SMP Allocator
+## SMP allocator
 
 Zig uses the SMP allocator in `-Doptimize=fast` builds. I chose to use the same for benchmarks. As of Zig `0.17.1`, the SMP allocator allocates memory in slots. The slot size is determined by the largest of:
 
@@ -118,7 +118,7 @@ Zig uses the SMP allocator in `-Doptimize=fast` builds. I chose to use the same 
 
 Anything larger than a page gets allocated the minimum number of pages needed to fit the data.
 
-## Memory Usage
+## Memory usage
 
 For our node that's a `576 byte` node in a `1024 byte` slot.  **43.75%** padding.
 
