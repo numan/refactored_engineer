@@ -2,6 +2,7 @@
   <section class="flow-grid" aria-label="navfolio personal publication">
     <section class="flow-column main-column">
       <slot name="intro" />
+      <slot name="posts" />
       <slot name="doing" />
     </section>
 
@@ -120,6 +121,10 @@
     .flow-grid :global(.heatmap-card) {
       order: 4;
       margin-top: -8px;
+    }
+
+    .flow-grid :global(.latest-posts-card) {
+      order: 5;
     }
 
     .flow-grid :global(.doing-card) {

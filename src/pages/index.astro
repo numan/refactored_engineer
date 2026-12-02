@@ -6,6 +6,7 @@ import ProfileCard from '../components/cards/ProfileCard.astro';
 import DashboardFlow from '../components/layout/DashboardFlow.astro';
 import BlogHeatmap from '../components/widgets/BlogHeatmap.astro';
 import DoingCard from '../components/widgets/DoingCard.astro';
+import LatestPostsCard from '../components/widgets/LatestPostsCard.astro';
 import { getSiteConfig } from '../data/site';
 import BaseLayout from '../layouts/BaseLayout.astro';
 
@@ -21,6 +22,10 @@ const { home, profile, site } = await getSiteConfig();
 
     <Fragment slot="intro">
       <IntroCard intro={home.intro} quote={home.quote} />
+    </Fragment>
+
+    <Fragment slot="posts">
+      <LatestPostsCard count={5} />
     </Fragment>
 
     <Fragment slot="latest">
