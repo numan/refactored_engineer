@@ -151,14 +151,14 @@ Wasted space has a measurable performance impact for random inserts, where we ca
 | seq | 12.0 | 11.8 | 1.7% |
 | rand | 195.2 | 159.8 | 18.1% |
 
-For sequential inserts the inserts go into the rightmost leaf which is very likely to remain in the cache so there's no real performance impact.
+For sequential inserts, the inserts go into the rightmost leaf, which is very likely to remain in the cache, so there's no real performance impact.
 
-For the random inserts the target node is less likely to be in the cache so you end up paying a higher price for a cache miss.
+For the random inserts, the target node is less likely to be in the cache, so you end up paying a higher price for a cache miss.
 
 ## Why not a custom allocator?
 
-As an alternative to resizing the node I could have gone in with a custom allocator in the same vein as Go's with a much greater variety of slot sizes.
+As an alternative to resizing the node, I could have gone in with a custom allocator in the same vein as Go's with a much greater variety of slot sizes.
 
-The allocator is the library user's choice so having performance tied to a custom allocator seemed like the wrong thing to do. A library user isn't going to be using a 3rd party allocator just for the sake of performance and is much more likely to be using the standard library allocator.
+The allocator is the library user's choice, so having performance tied to a custom allocator seemed like the wrong thing to do. A library user isn't going to be using a 3rd-party allocator just for the sake of performance and is much more likely to be using the standard library allocator.
 
 Providing configurations to adjust the node size, with reasonable defaults, seemed like a better approach.
