@@ -1,0 +1,50 @@
+---
+import Icon from '../Icon.astro';
+
+interface Props {
+  class?: string;
+}
+
+const { class: className } = Astro.props;
+---
+
+<aside
+  class:list={['ai-disclaimer', className]}
+  aria-label="AI usage disclaimer"
+  data-pagefind-ignore
+>
+  <Icon name="pen" />
+  <p>
+    While I believe LLMs are powerful tools for software development, I don’t use them to draft or
+    write my blog posts. I write all my content myself, using human intelligence (HI), and use AI
+    only to check spelling and grammar.
+  </p>
+</aside>
+
+<style>
+  .ai-disclaimer {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    padding: 14px 16px;
+    border: 1px solid color-mix(in srgb, var(--paper-accent) 24%, var(--paper-line));
+    border-left: 3px solid var(--paper-accent);
+    border-radius: 10px;
+    background: color-mix(in srgb, var(--paper-accent) 6%, transparent);
+    color: var(--paper-ink-soft);
+    font-size: 0.86rem;
+    line-height: 1.6;
+  }
+
+  .ai-disclaimer :global(svg) {
+    flex: none;
+    width: 18px;
+    height: 18px;
+    margin-top: 3px;
+    color: var(--paper-accent);
+  }
+
+  p {
+    margin: 0;
+  }
+</style>

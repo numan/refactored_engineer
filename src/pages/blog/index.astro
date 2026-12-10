@@ -5,6 +5,7 @@ import Footer from '../../components/Footer.astro';
 import BlogTopNav from '../../components/blog/BlogTopNav.astro';
 import BlogArchive from '../../components/blog/BlogArchive.astro';
 import GroupNav from '../../components/blog/GroupNav.astro';
+import AiDisclaimer from '../../components/blog/AiDisclaimer.astro';
 import { getSiteConfig } from '../../data/site';
 import { sortBlogPostsForArchive } from '../../utils/content-dates';
 import { getHtmlLang } from '../../utils/ui-text';
@@ -41,6 +42,10 @@ const page = {
         padding: 118px var(--layout-page-gutter) var(--layout-page-bottom);
       }
 
+      main :global(.blog-disclaimer) {
+        margin: 0 0 34px;
+      }
+
       @media (max-width: 720px) {
         main {
           padding-top: 88px;
@@ -60,6 +65,7 @@ const page = {
         coverImageStyle={pageMeta.coverImageStyle}
       >
         <GroupNav slot="after-header" />
+        <AiDisclaimer slot="after-header" class="blog-disclaimer" />
       </BlogArchive>
     </main>
     <Footer />
