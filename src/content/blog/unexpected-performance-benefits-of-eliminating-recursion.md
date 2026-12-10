@@ -42,8 +42,7 @@ I assume you are familiar with how a [B-tree](https://en.wikipedia.org/wiki/B-t
 
 An order-statistic tree is a sorted tree augmented with subtree sizes so you can query and mutate items by rank.
 
-```
-
+```text wrap=false showLineNumbers=false
                   ┌─────────────────────────────┐
                   │ keys:   [    20  │  50    ] │  ← indices 3, 6
                   │ counts: [  3  │  2  │  3  ] │
