@@ -1,6 +1,6 @@
 ---
 title: "The Unexpected Performance Benefits of Eliminating Recursion"
-description: 'How trading recursion or iteration results in refactoring opportunities that result in better performance.'
+description: 'How trading recursion for iteration results in refactoring opportunities that result in better performance.'
 date: "2026-12-10T13:01:32.967Z"
 draft: false
 sticky: false
