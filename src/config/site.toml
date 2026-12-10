@@ -132,7 +132,7 @@ href = "/blog"
 [config.home]
 
 [config.home.quote]
-text = ["If you don't design it,", "it will suck"]
+text = ["If you sacrifice safety for performance", "you deserve neither."]
 
 [config.home.intro]
 title = "I'm"
