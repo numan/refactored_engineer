@@ -1,5 +1,5 @@
 ---
-title: "unexpected-performance-benefits-of-eliminating-recursion"
+title: "The Unexpected Performance Benefits of Eliminating Recursion"
 description: 'How trading recursion or iteration results in refactoring opportunities that result in better performance.'
 date: "2026-12-10T13:01:32.967Z"
 draft: false
@@ -21,7 +21,7 @@ sidebar:
   relatedPosts: true
 ---
 
-# The unexpected performance benefits of eliminating recursion
+# The Unexpected Performance Benefits of Eliminating Recursion
 
 I learned about [TigerStyle](https://tigerstyle.dev/) a few months ago and am intrigued by what it promises. Inspired by [NASA’s Power of 10 — Rules for Developing Safety-Critical Code](https://spinroot.com/gerard/pdf/P10.pdf), it promises performance, safety, and reliability in exchange for following a strict coding philosophy.
 
