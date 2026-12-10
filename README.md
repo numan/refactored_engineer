@@ -5,8 +5,8 @@ Personal portfolio and blog, built with [Astro](https://astro.build) from the
 
 ## Requirements
 
-- Node.js 22.23.4 or later (`.nvmrc` pins 24, which Cloudflare builds use)
-- pnpm (version pinned in `package.json`)
+- Node.js 22.23.4 or later
+- pnpm
 
 ## Setup
 
