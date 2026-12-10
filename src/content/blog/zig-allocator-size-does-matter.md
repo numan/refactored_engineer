@@ -10,6 +10,7 @@ tags:
   - performance
 categories:
   - zig
+  - programming
 series: []
 comments: true
 sidebar:
