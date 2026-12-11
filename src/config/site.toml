@@ -140,7 +140,7 @@ name = " Numan"
 body = [
   "I'm a software engineer with over 15 years of experience.",
   "I enjoy solving hard problems that have a visible impact.",
-  "Right now, I'm interested in systems engineering, databases, distributed consensus and deterministic simulation testing.",
+  "I’m interested in systems engineering, databases, distributed consensus, and deterministic simulation testing.",
 ]
 
 [config.home.latest]
