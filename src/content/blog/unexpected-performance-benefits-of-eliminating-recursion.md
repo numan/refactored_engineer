@@ -1,5 +1,5 @@
 ---
-title: "The Unexpected Performance Benefits of Eliminating Recursion"
+title: "The unexpected performance benefits of eliminating recursion"
 description: 'How trading recursion for iteration results in refactoring opportunities that result in better performance.'
 date: "2026-12-10T13:01:32.967Z"
 draft: false
@@ -21,7 +21,7 @@ sidebar:
   relatedPosts: true
 ---
 
-# The Unexpected Performance Benefits of Eliminating Recursion
+# The unexpected performance benefits of eliminating recursion
 
 I learned about [TigerStyle](https://tigerstyle.dev/) a few months ago and am intrigued by what it promises. Inspired by [NASA’s Power of 10 — Rules for Developing Safety-Critical Code](https://spinroot.com/gerard/pdf/P10.pdf), it promises performance, safety, and reliability in exchange for following a strict coding philosophy.
 
@@ -36,7 +36,7 @@ Some of [TigerStyle](https://tigerstyle.dev/) doesn’t make sense for a library
 
 I assume you are familiar with how a [B-tree](https://en.wikipedia.org/wiki/B-tree) works, so I won’t spend time explaining it in this blog post.
 
-## Why Recursive B-Trees Walk Twice
+## Why recursive B-trees walk twice
 
 `zbtree` is an unmanaged, copy-on-write (COW), order-statistic B-tree in Zig.
 
@@ -69,7 +69,7 @@ Why does this matter?
 1. You touch every node twice—once on the way down and once on the way back up—causing unnecessary CPU cache thrashing.
 2. You can't skip unwinding on the happy path. In a 63-item B-tree (`min_items = 31`), a leaf needs at least 32 inserts after a split before splitting again. Merges happen at a similar rate, and most mutations modify a leaf in place. With recursion, you pay to build and unwind the mutation path for a rare event. With iteration, you choose when to pay that cost.
 
-## Optimistic Counting for Inserts and Deletes
+## Optimistic counting for inserts and deletes
 
 ### Before
 
@@ -174,7 +174,7 @@ return old;
 
 Most inserts are new keys, and most deletes don't underflow a 30- to 61-item leaf. On the common path, both operations are now strictly one trip down the tree.
 
-## Early Exit Rebalancing
+## Early-exit rebalancing
 
 When a delete causes a leaf to underflow, B-tree rebalancing either:
 
@@ -227,7 +227,7 @@ fn rebalanceChildSlow(self: *Self, gpa: mem.Allocator, parent: *Node, child_inde
 
 ```
 
-## Spine Fast Paths (`pushFront`/`pushBack`, `popFront`/`popBack`)
+## Spine fast paths (`pushFront`/`pushBack`, `popFront`/`popBack`)
 
 Edge operations take this idea one step further, and we don't even build a `Path` on the common path.
 
@@ -275,7 +275,7 @@ pub fn deleteMaxFromNode(self: *Self, gpa: mem.Allocator, root: *Node) !Entry {
 
 In a recursive implementation, this is impossible: the call stack is the path, so you always pay to construct and tear it down whether you need to rebalance/split or not. Every node along the spine is visited twice, even though **96.8%** of the time, you don’t need to for a tree with `max_items == 63`.
 
-## Zero-Split, Zero-Alloc `setKey`
+## Zero-split, zero-alloc `setKey`
 
 `setKey(key, value)` replaces the value if `key` already exists, or inserts it otherwise.
 
@@ -323,7 +323,7 @@ while (true) {
 
 With recursion, bailing out mid-descent to a splitting fallback means either unwinding a "needs split" signal through every frame, or always paying for two separate traversals (search first, then insert).
 
-## Other Optimizations
+## Other optimizations
 
 Not every performance win in `zbtree` came from removing recursion. Some of the biggest speedups would have worked identically in the recursive implementation:
 

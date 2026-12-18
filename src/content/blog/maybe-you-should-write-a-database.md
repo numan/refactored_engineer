@@ -37,7 +37,7 @@ The problems with large OLTP workloads and the databases we use to handle them a
 1. Because OLTP databases are general-purpose databases, they can’t optimize scale problems for specific use cases
 2. SQL is a leaky abstraction: at scale, it makes you think about how your data is stored and how your queries are executed
 
-## OLTPs are Online General Purpose Databases
+## OLTPs are online general-purpose databases
 
 For this post, I’ll focus on Postgres. Most of this probably applies to MySQL too, but I don’t use it as much, so we’ll assume it has similar problems 😛.
 
@@ -74,11 +74,11 @@ The planner isn’t bad. It does the best it can with what it’s been told. The
 
 So you end up smuggling those facts in by hand: lock ordering clauses to avoid deadlocks, isolation levels to keep reads consistent, and query rewrites that spell out the execution plan the planner wouldn’t find on its own. At that point you’re no longer using a declarative language. You’re writing a plan in a language that wasn’t designed for writing plans.
 
-## Two Example Problems
+## Two example problems
 
 Let's look at two problems and how you'd solve them with a typical RDBMS:
 
-### Double Entry Accounting
+### Double-entry accounting
 
 Double-entry accounting is a method of bookkeeping in which every transaction is recorded with equal and opposite debit and credit entries, thus "balancing the books”. This is what a typical schema might look like.
 
@@ -211,9 +211,9 @@ END $$;
 
 This removes the round trips, which helps. But every transfer is still its own transaction: it takes a row lock, writes a new version of the hot account row, and waits for its own commit. You’ve moved the loop to the server; you haven’t removed it.
 
-The next step is batching: 1,000 transfers in one transaction, one commit. But SQL transactions are all-or-nothing, so one transfer with insufficient funds rolls back all 1,000. Getting per-transfer results means a savepoint per transfer, and Postgres slows down sharply once a transaction has a bunch of them open. “Apply these in order, let each succeed or fail on its own, commit once” isn’t something SQL can say.
+The next step is batching: 1,000 transfers in one transaction, one commit. But SQL transactions are all-or-nothing, so one transfer with insufficient funds rolls back all 1,000. Getting per-transfer results means a savepoint per transfer, and Postgres [can stall under load](https://about.gitlab.com/blog/why-we-spent-the-last-month-eliminating-postgresql-subtransactions/) once a transaction has a bunch of them open. “Apply these in order, let each succeed or fail on its own, commit once” isn’t something SQL can say.
 
-### Chat Messages
+### Chat messages
 
 Chat apps like Slack and Discord look like a good fit for a relational database: workspaces have channels, channels have members, members post messages. But a chat app is really a set of append-only **logs** (one per channel), each read by many readers who each have their own **cursor** (their read position).
 
@@ -358,11 +358,42 @@ Most of these problems disappear if the database understands logs and cursors:
 
 ## We need better OLTP primitives
 
-The interesting thing about both examples is that they aren’t one-off problems. Each one is a **primitive** that shows up across lots of different problems
+The interesting thing about both examples is that they aren’t one-off problems. Each one is a **primitive** that shows up across lots of different problems:
 
-- **Double Entry Accounting**: payments, wallets, inventory, rate limits and quotas, reservations and holds.
+- **Double-entry accounting:** payments, wallets, inventory, rate limits and quotas, reservations and holds.
 - **Log with cursors:** chat, notification inboxes, chronological activity feeds, offline and mobile sync, webhooks, CDC consumers and, with leases added, job queues.
 
-Does that mean every application should build its own database? Probably not. But OLTP has enough well-understood problems that we can design purpose-built primitives for them, instead of relying on an RDBMS to solve everything.
+So, should every application build a database? Probably not, but if you're at the point of sharding and dealing with all the complexities that come with it, or writing custom Postgres storage engines, I would consider it! RDMSs are a bad fit for your problem domain and you'd probably benfit from a better primitive.
 
-[TigerBeetle](https://tigerbeetle.com/) has done exactly this for double-entry accounting, and claims up to three orders of magnitude more throughput than a general-purpose database.
+This isn’t a new idea. In 2005, Michael Stonebraker and Uğur Çetintemel argued that [“one size fits all”](https://doi.org/10.1109/ICDE.2005.1) was over and that databases would split into specialized engines. Analytics proved them right: nobody runs a data warehouse on a row store anymore. OLTP is the part that hasn’t caught up.
+
+[TigerBeetle](https://tigerbeetle.com/) shows what catching up looks like. By designing for double-entry accounting alone, it claims two to three orders of magnitude more throughput than a general-purpose database. Joran Dirk Greef’s talk [1000x: The Power of an Interface for Performance](https://www.youtube.com/watch?v=yKgfk8lTQuE) makes the case that the gain comes from the interface, not from low-level tuning.
+
+How do you know a workload is a candidate?
+
+- A handful of hot rows set your throughput ceiling
+- You’re writing execution plans by hand: lock ordering, `LATERAL` joins, `SKIP LOCKED`.
+- The problem matches a primitive with a small, stable set of operations.
+
+Specializing has a cost. A second database is a second system to run, and no transaction spans both. Shopify’s [inventory reservations](https://shopify.engineering/scaling-inventory-reservations) are a good reminder: they moved reservations out of Redis and back into MySQL so they could share a transaction with the inventory ledger. Making that scale took one row per sellable unit, `SKIP LOCKED`, a specific isolation level and careful lock ordering. It worked, but it took almost every trick in the book to make it scale.
+
+None of this means throwing out Postgres. Keep it for the bulk of your data, where its generality is a strength. But when one workload dominates your scaling problems, the answer may not be a bigger cluster or a cleverer shard key. It may be a database that understands what that data is.
+
+## References
+
+**Courses and talks**
+
+- [CMU 15-445/645: Intro to Database Systems](https://15445.courses.cs.cmu.edu/fall2025/) by Andy Pavlo.
+- [1000x: The Power of an Interface for Performance](https://www.youtube.com/watch?v=yKgfk8lTQuE) by Joran Dirk Greef (TigerBeetle).
+- [Redesigning OLTP for a New Order of Magnitude](https://www.infoq.com/presentations/redesign-oltp/) by Joran Dirk Greef, QCon.
+- [TigerBeetle: Magical Memory Tour!](https://db.cs.cmu.edu/events/databases-2022-tigerbeetle-magical-memory-tour-joran-dirk-greef/) by Joran Dirk Greef, CMU Database Group seminar.
+- [James Cowling and Sujay Jayakar on SQL as an interface](https://youtu.be/dS9jtih4dI4?si=jZ-v_QAInkyurjg4).
+
+**Articles**
+
+- Joran Dirk Greef, [Rediscovering Transaction Processing From History and First Principles](https://tigerbeetle.com/blog/2024-07-23-rediscovering-transaction-processing-from-history-and-first-principles/).
+- Jay Kreps, [The Log: What every software engineer should know about real-time data’s unifying abstraction](https://engineering.linkedin.com/distributed-systems/log-what-every-software-engineer-should-know-about-real-time-datas-unifying).
+- Shopify Engineering, [Scaling inventory reservations](https://shopify.engineering/scaling-inventory-reservations).
+- GitLab, [Why we spent the last month eliminating PostgreSQL subtransactions](https://about.gitlab.com/blog/why-we-spent-the-last-month-eliminating-postgresql-subtransactions/).
+- Discord, [Why Discord is switching from Go to Rust](https://discord.com/blog/why-discord-is-switching-from-go-to-rust).
+- PostgreSQL documentation, [Transaction Isolation](https://www.postgresql.org/docs/current/transaction-iso.html).

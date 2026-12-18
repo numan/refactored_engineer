@@ -1,5 +1,5 @@
 ---
-title: "With Zig's Allocator, Size Does Matter"
+title: "With Zig's allocator, size does matter"
 description: "How Zig's smp allocator impacts performance"
 date: '2026-12-02'
 draft: false
